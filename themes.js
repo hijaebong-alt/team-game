@@ -4,7 +4,7 @@ window.THEMES={
  ai:{id:'ai',emoji:'🤖',title:'AI와의 전쟁',sub:'AI 시대, 인간이 힘을 모아 이겨낸다',
   colors:['#0b1230','#2a3b8f'],opening:true,
   desc:'AI가 인류의 미래를 위협하고 있습니다. 팀원의 힘을 모아 AI의 봉쇄를 뚫고 인류의 반격을 이끌어 보세요. (각 게임 파일에 들어 있는 기본 상황 설명을 사용하고, 시작할 때 오프닝 영상이 나옵니다.)',
-  games:['welcome','shake','updown','time','react','stop','tap','dir','bal','luck','color','watermelon','money','nickname','tugofwar','numinput','elevator','mental','manse','sos','relay','finger-relay']},
+  games:['shake','updown','tap','money','nickname','tugofwar','numinput','elevator','mental','manse','sos','relay','finger-relay']},
  vs:{id:'vs',emoji:'⚔️',title:'팀 vs 팀',sub:'우리 팀이 최고! 팀 대항 승부',
   colors:['#4a1010','#d9531e'],opening:false,
   desc:'순수한 팀 대항전입니다. 같은 게임, 같은 조건에서 팀의 실력과 호흡을 겨뤄 보세요. 팀 평균으로 순위를 정하니 모두가 주인공입니다.',
