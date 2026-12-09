@@ -42,6 +42,28 @@ body.pc .pg{display:grid;grid-template-columns:1fr 300px;gap:24px;align-items:st
 body.pc #hg{zoom:1.5}
 body.pc #hg .big{font-size:40px}
 @media (max-width:900px){body.pc .hl,body.pc .pg{display:block}body.pc #hg{zoom:1}}
+
+/* Participant screen polish: clearer contrast and larger touch targets */
+body.player{min-height:100svh;background:radial-gradient(ellipse at 50% -15%,color-mix(in srgb,var(--pr) 15%,var(--bg)),var(--bg) 62%) fixed}
+body.player #app{max-width:560px;min-height:100svh;padding:max(18px,env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
+body.player h1{font-size:clamp(25px,7vw,32px);line-height:1.2;letter-spacing:-.035em;font-weight:800}
+body.player h2{font-size:19px;line-height:1.3;letter-spacing:-.02em}
+body.player .card{padding:clamp(18px,5vw,24px);border-radius:20px;border-color:color-mix(in srgb,var(--bd) 75%,var(--pr));box-shadow:0 12px 32px #182b5012}
+body.player .player-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 9px;width:fit-content;max-width:100%;padding:8px 13px;margin:0 0 18px;border:1px solid var(--bd);border-radius:999px;background:color-mix(in srgb,var(--card) 88%,transparent);font-size:14px;font-weight:650}
+body.player .game-title{margin:0 0 16px;padding:18px 20px;border-radius:20px;background:linear-gradient(135deg,color-mix(in srgb,var(--pr) 90%,#142b55),color-mix(in srgb,var(--pr) 58%,#7159b8));color:#fff;box-shadow:0 10px 24px color-mix(in srgb,var(--pr) 20%,transparent);overflow-wrap:anywhere}
+body.player .game-title .badge{display:inline-block;vertical-align:middle;margin:4px 0 4px 6px;padding:4px 9px;border-radius:999px;background:#ffffff28!important;color:#fff}
+body.player .mu{font-size:14px;line-height:1.55}
+body.player button{min-height:50px;border-radius:14px;font-weight:650;transition:transform .12s ease,filter .12s ease}
+body.player button.p{box-shadow:0 6px 16px color-mix(in srgb,var(--pr) 24%,transparent)}
+body.player button:active{transform:translateY(1px) scale(.99);filter:brightness(.97)}
+body.player input[type=text],body.player input:not([type]){min-height:52px;border-radius:14px;font-size:18px}
+body.player .player-game-card{padding:clamp(18px,5vw,24px);border-radius:22px}
+body.player #ga .story-card{border:1px solid #ffffff38;box-shadow:inset 0 1px #ffffff22,0 8px 22px #101c3818}
+body.player #ga .game-method{margin:18px 0 6px;font-size:18px;font-weight:750;line-height:1.35}
+body.player #ga>p{line-height:1.6}
+body.player #ga .big{margin:14px 0;font-size:clamp(46px,15vw,68px);line-height:1.04;letter-spacing:-.04em;font-weight:850;color:var(--pr);font-variant-numeric:tabular-nums}
+body.player #ga button{min-height:58px;border-radius:16px;font-weight:750;touch-action:manipulation}
+body.player #ga input[type=text],body.player #ga input:not([type]){min-height:54px;font-size:20px}
 </style></head><body><div id="app"><p class="mu">연결 중…</p></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="themes.js?v=c650118e"></script>
@@ -140,6 +162,7 @@ function startIntro(title,onEnd){
  ov.querySelector('#isk').onclick=end;
 }
 function playerEntry(c){
+ document.body.classList.add('player');
  app.innerHTML='<h1>팀 미니게임</h1><p class="mu">방 코드 <b>'+c+'</b></p><div class="card"><input id="nm" placeholder="이름 또는 닉네임" maxlength="12" value="'+esc(myName)+'"><button class="p w" id="jn">입장하기</button></div><p style="text-align:center;margin:14px 0"><a href="manual.html?theme='+THEME_ID+'" target="_blank" rel="noopener" style="color:var(--pr);font-weight:700;font-size:17px">📖 게임 설명서 보기</a></p><p id="err" class="mu"></p>';
  $('#jn').onclick=async()=>{const n=$('#nm').value.trim();if(!n){$('#err').textContent='이름을 입력해 주세요.';return}
   const s=await db.doc('rooms/'+c).get();if(!s.exists){$('#err').textContent='없는 방 코드입니다.';return}
@@ -173,7 +196,7 @@ const storyOf=g=>{const id=(typeof S!=='undefined'&&S&&S.theme)||THEME_ID;if(id=
 const themeHead=()=>{const t=themeNow();return(t?t.emoji+' '+t.title+' · ':'')+'팀 미니게임'};
 const openingThen=f=>{const t=themeNow();if(t&&t.opening===false)f();else startIntro('게임을 시작합니다!',f)};   // 오프닝은 테마에서 켠 경우에만
 const DEFSTORY='AI가 인류의 미래를 위협하고 있습니다. 우리 팀의 힘을 모아 이 위기를 이겨 내야 합니다!';
-const storyBox=(g,big)=>'<div style="background:linear-gradient(135deg,#0b1230,#2a3b8f);color:#fff;border-radius:12px;padding:'+(big?'16px':'12px')+';margin-bottom:10px;text-align:left"><b style="color:#9db7ff">📡 상황</b><div style="margin-top:4px;'+(big?'font-size:22px;line-height:1.6':'')+'">'+esc(storyOf(g))+'</div></div>';
+const storyBox=(g,big)=>'<div class="story-card" style="background:linear-gradient(135deg,#0b1230,#2a3b8f);color:#fff;border-radius:12px;padding:'+(big?'16px':'12px')+';margin-bottom:10px;text-align:left"><b style="color:#9db7ff">📡 상황</b><div style="margin-top:4px;'+(big?'font-size:22px;line-height:1.6':'')+'">'+esc(storyOf(g))+'</div></div>';
 const pracOn=id=>!(S&&S.prac&&S.prac[id]===false);   // 시범 게임 사용 여부(기본: 사용)
 const nTeamed=()=>Object.keys(S.teams).length;
 function render(soft){
@@ -183,10 +206,10 @@ function render(soft){
  if(key===lastKey&&S.gs==='play'){const gj=JSON.stringify(S.g||null);if(dataCb&&gj!==lastGJ){lastGJ=gj;dataCb(S.g)}      // 게임 데이터가 실제로 바뀔 때만 전달(다른 참가자의 제출 등으로 내 입력창이 지워지지 않도록)
   const c=$('#cnt');if(c)c.textContent=curResults().length+' / '+nTeamed();return}
  if(soft&&key===lastKey&&S.phase==='lobby'){const l=$('#pl');if(l){l.innerHTML=plistH();$('#pn').textContent=players.length}if(host&&!dragging)drawBoard();return}
- lastKey=key;document.body.classList.toggle('pc',host);if(stopGame){stopGame();stopGame=null}
+ lastKey=key;document.body.classList.toggle('pc',host);document.body.classList.toggle('player',!host);if(stopGame){stopGame();stopGame=null}
  const g=gm(ord[S.gi]);
  const menuH=(host&&S.phase==='game')?'<div class="card host"><p class="mu" style="margin:0 0 8px">진행자 메뉴</p><div class="row">'+(S.gs!=='result'?'<button id="sk">⏭ 이 게임 건너뛰기</button>':'')+'<button id="en">■ 게임 종료</button></div></div>':'';
- let h='<div class="mu">방 '+code+' · v20 · <a href="manual.html?theme='+THEME_ID+'" target="_blank" rel="noopener" style="color:var(--pr)">📖 설명서</a>'+(host?'<span class="badge">진행자</span>':' · 내 팀 '+tagH(my))+'</div>';
+ let h='<div class="'+(host?'mu':'mu player-meta')+'">방 '+code+' · v20 · <a href="manual.html?theme='+THEME_ID+'" target="_blank" rel="noopener" style="color:var(--pr)">📖 설명서</a>'+(host?'<span class="badge">진행자</span>':' · 내 팀 '+tagH(my))+'</div>';
  if(S.phase==='lobby'){
   h+='<h1>대기실</h1>'+(host?'<div class="hl"><div>':'');
   if(host){
@@ -207,10 +230,10 @@ function render(soft){
     +'<button class="p w" id="go" '+(nTeamed()&&ord.length?'':'disabled')+'>게임 시작</button></div></div></div>';
   }else h+='<p class="mu">진행자가 시작하기를 기다리는 중…</p>';
  }else if(S.phase==='game'){
-  h+='<h1>'+(S.gi+1)+'/'+ord.length+' '+g.name+' '+(S.gs==='intro'?'':S.pm?'<span class="badge" style="background:#c98f00;font-size:15px">시범 · 점수 없음</span>':'<span class="badge" style="font-size:15px">본 게임</span>')+'</h1>';
+  h+='<h1 class="game-title">'+(S.gi+1)+'/'+ord.length+' '+g.name+' '+(S.gs==='intro'?'':S.pm?'<span class="badge" style="background:#c98f00;font-size:15px">시범 · 점수 없음</span>':'<span class="badge" style="font-size:15px">본 게임</span>')+'</h1>';
   if(S.gs==='intro'){const story=storyOf(g);
    h+='<div class="card" style="background:linear-gradient(135deg,#0b1230,#2a3b8f);color:#fff;border-color:#2a3b8f"><p style="margin:0 0 6px;font-weight:700;color:#9db7ff">📡 상황</p><p class="intro" style="margin:0;color:#fff">'+esc(story)+'</p></div><div class="card"><p style="margin:0 0 6px;font-weight:700;color:var(--pr)">🎮 게임 방법</p><p class="intro" style="margin:0">'+g.desc+'</p></div>'+(host?(pracOn(ord[S.gi])?'<div class="row"><button class="p" id="sp">🧪 시범 게임 시작</button><button id="st">▶ 본 게임 바로 시작</button></div>':'<button class="p w" id="st">▶ 본 게임 시작</button>'):'<p class="mu">'+(pracOn(ord[S.gi])?'진행자가 시범 게임을 시작하기를 기다리는 중…':'진행자가 시작하기를 기다리는 중…')+'</p>')}
-  else if(S.gs==='play'){h+=host?'<div class="pg"><div class="card host" style="min-height:300px">'+(g.host?'<div class="mu" style="margin:0 0 8px;text-align:left">📡 '+esc(storyOf(g))+'</div>':'')+'<div id="hg">'+(g.host?'':storyBox(g,true)+'<p class="mu" style="margin:0 0 4px">🎮 게임 방법</p><p class="intro" style="margin:0">'+g.desc+'</p><p class="mu">참가자들이 폰으로 진행 중입니다. 결과 공개를 눌러 주세요.</p>')+'</div></div><div><div class="card host"><p style="margin:0">참가자들이 게임 중입니다.</p><p class="mu">제출 <b id="cnt" style="font-size:22px">'+curResults().length+' / '+nTeamed()+'</b></p><button class="p w" id="fin">결과 공개</button></div>'+menuH+'</div></div>':'<div class="card" id="ga"></div>'}
+  else if(S.gs==='play'){h+=host?'<div class="pg"><div class="card host" style="min-height:300px">'+(g.host?'<div class="mu" style="margin:0 0 8px;text-align:left">📡 '+esc(storyOf(g))+'</div>':'')+'<div id="hg">'+(g.host?'':storyBox(g,true)+'<p class="mu" style="margin:0 0 4px">🎮 게임 방법</p><p class="intro" style="margin:0">'+g.desc+'</p><p class="mu">참가자들이 폰으로 진행 중입니다. 결과 공개를 눌러 주세요.</p>')+'</div></div><div><div class="card host"><p style="margin:0">참가자들이 게임 중입니다.</p><p class="mu">제출 <b id="cnt" style="font-size:22px">'+curResults().length+' / '+nTeamed()+'</b></p><button class="p w" id="fin">결과 공개</button></div>'+menuH+'</div></div>':'<div class="card player-game-card" id="ga"></div>'}
   else if(S.pm){const a=S.pr||{avg:[]};
    h+='<div class="card"><p class="mu" style="margin:0 0 6px">시범 결과 · 점수에 반영되지 않아요</p><table><tr><th>팀</th><th>평균</th></tr>'+Array.from({length:S.n},(_,i)=>'<tr><td>'+tagH(i)+'</td><td>'+(a.avg&&a.avg[i]>=0?fmtAvg(g,a.avg[i]):'-')+'</td></tr>').join('')+'</table></div>';
    const mine=curResults().find(r=>r.uid===uid);if(mine)h+='<p class="mu">내 기록: '+g.fmt(mine.v)+'</p>';
@@ -368,7 +391,7 @@ function runGame(){
  if(played[pk]){ga.innerHTML='<p class="big">제출 완료 ✓</p>';return}
  let timers=[],cl=[];const stop=()=>{timers.forEach(t=>{clearTimeout(t);clearInterval(t)});cl.forEach(f=>f());cl=[]};stopGame=stop;
  try{g.run({ga,stop,uid,team,live:(v,x)=>{db.doc('rooms/'+code+'/results/'+pk+'_'+uid).set(Object.assign({rd,gi,at,uid,team,v},x||{}))},watch:f=>{dataCb=f;lastGJ=JSON.stringify(S.g||null);cl.push(()=>{dataCb=null});f(S.g)},listen:(t,f)=>{window.addEventListener(t,f);cl.push(()=>window.removeEventListener(t,f))},
-  ready:cb=>{ga.innerHTML=storyBox(g,false)+'<p class="mu" style="margin:0 0 4px">🎮 게임 방법</p><p style="margin-top:0">'+g.desc+'</p><button class="p w" id="rd">준비됐어요 (누르면 시작)</button>';$('#rd').onclick=cb},
+  ready:cb=>{ga.innerHTML=storyBox(g,false)+'<p class="mu game-method" style="margin:0 0 4px">🎮 게임 방법</p><p style="margin-top:0">'+g.desc+'</p><button class="p w" id="rd">준비됐어요 (누르면 시작)</button>';$('#rd').onclick=cb},
   every:(f,ms)=>{const t=setInterval(f,ms);timers.push(t);return t},
   after:(f,ms)=>{const t=setTimeout(f,ms);timers.push(t);return t},
   submit:v=>{played[pk]=1;db.doc('rooms/'+code+'/results/'+pk+'_'+uid).set({rd,gi,at,uid,team,v});
