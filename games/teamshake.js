@@ -136,7 +136,7 @@ registerGame({
  run(c){
   c.ready(async()=>{
    const motionOK=await askMotion('motion');
-   let g=null,count=0,turnIndex=-1,turnDone=false,tapMode=!motionOK,gotSensor=false,warm=0,lastPeak=0,lastLive=0,low={x:0,y:0,z:0},prevPeak=0;
+   let g=null,count=0,turnIndex=-1,turnDone=false,sent=false,tapMode=!motionOK,gotSensor=false,warm=0,lastPeak=0,lastLive=0,low={x:0,y:0,z:0},prevPeak=0;
    const teamData=()=>g&&g.teams&&g.teams[c.team];
    const index=()=>{const t=teamData();return t?t.order.indexOf(c.uid):-1};
    const quota=()=>{const t=teamData(),i=index();return t&&i>=0?t.quotas[i]:0};
@@ -180,7 +180,7 @@ registerGame({
     if(g&&g.teams&&g.teams[c.team]){
      const t=g.teams[c.team],i=t.order.indexOf(c.uid);
      if(i>=0)count=Math.max(count,t.counts[i]||0);
-     if(g.done&&!turnDone){turnDone=true;c.submit(g.scores[c.team]||0);return}
+     if(g.done&&!sent){sent=true;turnDone=true;c.submit(g.scores[c.team]||0);return}
     }
     draw();
    });
