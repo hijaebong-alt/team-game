@@ -4,11 +4,11 @@ window.THEMES={
  ai:{id:'ai',emoji:'🤖',title:'AI와의 전쟁',sub:'AI 시대, 인간이 힘을 모아 이겨낸다',
   colors:['#0b1230','#2a3b8f'],opening:true,
   desc:'AI가 인류의 미래를 위협하고 있습니다. 팀원의 힘을 모아 AI의 봉쇄를 뚫고 인류의 반격을 이끌어 보세요. (각 게임 파일에 들어 있는 기본 상황 설명을 사용하고, 시작할 때 오프닝 영상이 나옵니다.)',
-  games:['shake','updown','tap','money','nickname','tugofwar','numinput','elevator','mental','manse','sos','relay','finger-relay']},
+  games:['teamshake','updown','tap','money','nickname','tugofwar','numinput','elevator','mental','manse','sos','relay','finger-relay']},
  vs:{id:'vs',emoji:'⚔️',title:'팀 vs 팀',sub:'우리 팀이 최고! 팀 대항 승부',
   colors:['#4a1010','#d9531e'],opening:false,
   desc:'순수한 팀 대항전입니다. 같은 게임, 같은 조건에서 팀의 실력과 호흡을 겨뤄 보세요. 팀 평균으로 순위를 정하니 모두가 주인공입니다.',
-  games:['shake','updown','tap','react','stop','color','money','luck','tugofwar','relay','finger-relay','manse','mental','nickname']},
+  games:['shake','teamshake','updown','tap','react','stop','color','money','luck','tugofwar','relay','finger-relay','manse','mental','nickname']},
  escape:{id:'escape',emoji:'🔐',title:'방탈출',sub:'단서를 풀고 제한 시간 안에 탈출하라',
   colors:['#2a1a05','#8a5a14'],opening:false,
   desc:'잠긴 방에서 탈출하려면 팀원 모두의 기억력, 계산력, 눈치가 필요합니다. 퍼즐을 하나씩 풀고 함께 문을 열어 보세요.',
@@ -16,12 +16,12 @@ window.THEMES={
  solo:{id:'solo',emoji:'🦸',title:'1 VS 팀',sub:'혼자서 팀 전체의 기록에 도전!',
   colors:['#15304a','#3976b8'],opening:false,
   desc:'한 명은 한 팀에 혼자, 나머지는 반대 팀에 배정해 겨루는 테마입니다. 진행자는 2팀을 선택한 뒤 팀 설정에서 한 명을 한 팀에, 나머지 참가자를 다른 팀에 배정하세요. 각자 같은 게임을 플레이하며 팀별 평균 기록으로 승부하므로 인원수가 달라도 공정하게 비교할 수 있습니다.',
-  games:['shake','updown','time','react','stop','tap','dir','bal','luck','color','money','numinput','mental']}
+  games:['shake','teamshake','updown','time','react','stop','tap','dir','bal','luck','color','money','numinput','mental']}
 };
 window.THEME_ORDER=['ai','vs','escape','solo'];
 
 /* 게임 이름(첫 화면에서 목록을 보여 줄 때 사용) */
-window.NAMES={welcome:'환영하기',shake:'빠르게 흔들기',updown:'위아래로 움직이기',time:'타이밍 클릭',react:'반응 속도',stop:'멈추기 게임',tap:'화면 연속 터치',
+window.NAMES={welcome:'환영하기',shake:'빠르게 흔들기',teamshake:'이어 흔들기',updown:'위아래로 움직이기',time:'타이밍 클릭',react:'반응 속도',stop:'멈추기 게임',tap:'화면 연속 터치',
  dir:'방향 따라 하기',bal:'균형 잡기',luck:'운 시험',color:'색깔 맞추기',watermelon:'수박 자르기',money:'떨어지는 돈 받기',nickname:'별칭 빨리 누르기',
  tugofwar:'줄다리기',numinput:'숫자 입력 게임',elevator:'엘리베이터 합의',mental:'암산 게임',manse:'함성 게임',sos:'SOS 신호 보내기',relay:'이어달리기','finger-relay':'손가락 이어달리기'};
 
