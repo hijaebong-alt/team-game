@@ -19,19 +19,20 @@ window.THEMES={
   games:['shake','teamshake','updown','time','react','stop','tap','dir','bal','luck','color','money','numinput','mental']},
  teamrelay:{id:'teamrelay',emoji:'🏃',title:'팀 릴레이',sub:'바통을 이어 받아 팀 기록을 완성!',
   colors:['#123b32','#209b72'],opening:false,
-  desc:'한 사람의 기록으로 끝나지 않는 릴레이 테마입니다. 팀원들이 차례대로 바통을 이어 받아 목표를 채우거나 결승선까지 달립니다. 기본 게임은 이어 흔들기, 이어달리기, 손가락 이어달리기입니다.',
-  games:['teamshake','relay','finger-relay']}
+  desc:'한 사람의 기록으로 끝나지 않는 릴레이 테마입니다. 팀원들이 차례대로 바통을 이어 받아 목표를 채우거나 결승선까지 달립니다. 기본 게임은 이어 흔들기, 이어 지르기, 이어달리기, 손가락 이어달리기입니다.',
+  games:['teamshake','shout-relay','relay','finger-relay']}
 };
 window.THEME_ORDER=['ai','vs','escape','solo','teamrelay'];
 
 /* 게임 이름(첫 화면에서 목록을 보여 줄 때 사용) */
-window.NAMES={welcome:'환영하기',shake:'빠르게 흔들기',teamshake:'이어 흔들기',updown:'위아래로 움직이기',time:'타이밍 클릭',react:'반응 속도',stop:'멈추기 게임',tap:'화면 연속 터치',
+window.NAMES={welcome:'환영하기',shake:'빠르게 흔들기',teamshake:'이어 흔들기','shout-relay':'이어 지르기',updown:'위아래로 움직이기',time:'타이밍 클릭',react:'반응 속도',stop:'멈추기 게임',tap:'화면 연속 터치',
  dir:'방향 따라 하기',bal:'균형 잡기',luck:'운 시험',color:'색깔 맞추기',watermelon:'수박 자르기',money:'떨어지는 돈 받기',nickname:'별칭 빨리 누르기',
  tugofwar:'줄다리기',numinput:'숫자 입력 게임',elevator:'엘리베이터 합의',mental:'암산 게임',manse:'함성 게임',sos:'SOS 신호 보내기',relay:'이어달리기','finger-relay':'손가락 이어달리기'};
 
 /* 테마별 상황 설명: 'ai' 테마는 각 게임 파일의 story 를 그대로 쓰므로 여기에 없습니다.
    게임이 STORIES[테마][게임id] 에 없으면 THEME_FALLBACK[테마] 문구가 나옵니다. */
 window.STORIES={
+ teamrelay:{'shout-relay':'한 사람씩 차례로 힘껏 외치세요. 주자별 데시벨을 누적해 가장 큰 팀 함성을 만드는 릴레이입니다.'},
  vs:{
   shake:'두 팀의 풍선 대결! 팀원 모두가 폰을 힘껏 흔들어 우리 팀 풍선을 가장 크게 부풀리세요. 제일 크게 키운 팀이 승리합니다.',
   updown:'팀별 로켓 발사 대결! 폰을 위아래로 움직여 우리 팀 로켓을 가장 높이 쏘아 올리세요.',
