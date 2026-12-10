@@ -54,7 +54,7 @@ registerGame({
    if(!g)return;
    const done=g.done,round=Math.max(0,Math.min(g.count,Math.floor((NOW()-g.startAt)/TURN_MS)));
    const active=done?-1:Math.min(g.count-1,round);
-   const elapsed=NOW()-g.startAt,phase=elapsed<0?'시작까지 '+sec+'초':done?'모든 주자 완료 · 결과 공개를 눌러 주세요':elapsed<g.count*TURN_MS?(elapsed%TURN_MS<LEAD_MS?'주자 준비 · '+Math.ceil((LEAD_MS-elapsed%TURN_MS)/1000)+'초':'지금 외치세요!'):'기록 정리 중';
+   const elapsed=NOW()-g.startAt,phase=elapsed<0?'시작까지 '+Math.ceil(-elapsed/1000)+'초':done?'모든 주자 완료 · 결과 공개를 눌러 주세요':elapsed<g.count*TURN_MS?(elapsed%TURN_MS<LEAD_MS?'주자 준비 · '+Math.ceil((LEAD_MS-elapsed%TURN_MS)/1000)+'초':'지금 외치세요!'):'기록 정리 중';
    const ttl=c.el.querySelector('#srTitle'),clk=c.el.querySelector('#srClock');
    if(ttl)ttl.textContent=done?'🎉 릴레이 완료':'주자 '+(active+1)+' / '+g.count;
    if(clk)clk.textContent=phase;
