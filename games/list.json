@@ -1,6 +1,7 @@
 [
   "welcome.js",
   "shake.js",
+  "teamshake.js",
   "updown.js",
   "time.js",
   "react.js",
