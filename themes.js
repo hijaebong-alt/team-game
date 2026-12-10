@@ -16,9 +16,13 @@ window.THEMES={
  solo:{id:'solo',emoji:'🦸',title:'1 VS 팀',sub:'혼자서 팀 전체의 기록에 도전!',
   colors:['#15304a','#3976b8'],opening:false,
   desc:'한 명은 한 팀에 혼자, 나머지는 반대 팀에 배정해 겨루는 테마입니다. 진행자는 2팀을 선택한 뒤 팀 설정에서 한 명을 한 팀에, 나머지 참가자를 다른 팀에 배정하세요. 각자 같은 게임을 플레이하며 팀별 평균 기록으로 승부하므로 인원수가 달라도 공정하게 비교할 수 있습니다.',
-  games:['shake','teamshake','updown','time','react','stop','tap','dir','bal','luck','color','money','numinput','mental']}
+  games:['shake','teamshake','updown','time','react','stop','tap','dir','bal','luck','color','money','numinput','mental']},
+ teamrelay:{id:'teamrelay',emoji:'🏃',title:'팀 릴레이',sub:'바통을 이어 받아 팀 기록을 완성!',
+  colors:['#123b32','#209b72'],opening:false,
+  desc:'한 사람의 기록으로 끝나지 않는 릴레이 테마입니다. 팀원들이 차례대로 바통을 이어 받아 목표를 채우거나 결승선까지 달립니다. 기본 게임은 이어 흔들기, 이어달리기, 손가락 이어달리기입니다.',
+  games:['teamshake','relay','finger-relay']}
 };
-window.THEME_ORDER=['ai','vs','escape','solo'];
+window.THEME_ORDER=['ai','vs','escape','solo','teamrelay'];
 
 /* 게임 이름(첫 화면에서 목록을 보여 줄 때 사용) */
 window.NAMES={welcome:'환영하기',shake:'빠르게 흔들기',teamshake:'이어 흔들기',updown:'위아래로 움직이기',time:'타이밍 클릭',react:'반응 속도',stop:'멈추기 게임',tap:'화면 연속 터치',
@@ -73,5 +77,6 @@ window.STORIES={
 window.THEME_FALLBACK={
  vs:'팀 대항전입니다! 팀원의 힘을 모아 다른 팀보다 더 좋은 기록을 내세요.',
  escape:'방탈출 퍼즐입니다! 팀원의 힘을 모아 단서를 풀고 제한 시간 안에 탈출하세요.',
- solo:'한 명의 도전자와 여러 명의 팀이 겨룹니다! 진행자는 2팀으로 설정하고 한 명을 한 팀에, 나머지를 다른 팀에 배정하세요. 승부는 각 팀의 평균 기록으로 결정됩니다.'
+ solo:'한 명의 도전자와 여러 명의 팀이 겨룹니다! 진행자는 2팀으로 설정하고 한 명을 한 팀에, 나머지를 다른 팀에 배정하세요. 승부는 각 팀의 평균 기록으로 결정됩니다.',
+ teamrelay:'팀 릴레이입니다! 팀원들이 차례대로 바통을 이어 받아 목표를 완성하세요.'
 };
