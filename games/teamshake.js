@@ -28,11 +28,13 @@ registerGame({
   const maxTeam=Math.max(0,...teams.map(m=>m.length));
   const activeTeams=teams.filter(m=>m.length).length;
   if(c.players.length<2||unassigned.length||activeTeams<2){
+   const fin=document.querySelector('#fin');if(fin)fin.disabled=true;
    c.el.innerHTML='<div style="padding:16px"><h2>이어 흔들기 설정</h2><p style="color:#e24b4a">이어 흔들기는 2팀 이상, 모든 참가자가 팀에 배정된 상태에서 진행합니다. 대기실에서 팀을 확인해 주세요.</p></div>';
    return;
   }
   const defTotal=Math.min(MAX_TOTAL,Math.max(100,maxTeam*10));
   let state=null,lastResults=[],lastPub=0;
+  const lockFinish=()=>{const fin=document.querySelector('#fin');if(fin)fin.disabled=!(state&&state.done)};
   const totalEl=()=>c.el.querySelector('#tsTotal');
   const quotaRows=()=>{
    const input=totalEl(),raw=input?Number(input.value):defTotal;
@@ -62,6 +64,7 @@ registerGame({
    if(button){button.disabled=ready.size<c.players.length;button.textContent=ready.size<c.players.length?'모든 참가자의 준비를 기다리는 중':'▶ 이어 흔들기 시작'}
   };
   const renderRun=()=>{
+   lockFinish();
    if(!state)return;
    const status=c.el.querySelector('#tsStatus'),timer=c.el.querySelector('#tsTimer');
    const total=state.total;
@@ -125,7 +128,7 @@ registerGame({
     +'<p class="mu">모든 팀이 같은 목표 횟수를 채웁니다. 각 팀원의 몫은 인원수에 맞춰 고르게 나뉩니다.</p></div>';
    lastPub=NOW();c.set(state);renderRun();
   };
-  updatePreview();updateReady();
+  updatePreview();updateReady();lockFinish();
   c.onResults(processResults);
   c.every(()=>{
    if(state&&!state.done&&NOW()>=state.startAt+state.limitMs)finish(true);
