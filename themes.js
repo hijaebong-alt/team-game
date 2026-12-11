@@ -19,7 +19,7 @@ window.THEMES={
   games:['shake','teamshake','updown','time','react','stop','tap','dir','bal','luck','color','money','numinput','mental']},
  teamrelay:{id:'teamrelay',emoji:'🏃',title:'팀 릴레이',sub:'바통을 이어 받아 팀 기록을 완성!',
   colors:['#123b32','#209b72'],opening:false,
-  desc:'한 사람의 기록으로 끝나지 않는 팀 릴레이 테마입니다. 이어 흔들기·이어 지르기·이어달리기처럼 주자가 차례로 바통을 잇는 게임을 중심으로, 폭탄 돌리기와 팀 협동 게임을 모았습니다.',
+  desc:'한 사람의 기록으로 끝나지 않는 12종 팀 릴레이 테마입니다. 이어 흔들기·이어 지르기·이어달리기처럼 주자가 차례로 바통을 잇는 게임을 중심으로, 폭탄 돌리기와 팀 협동 게임을 모았습니다.',
   games:['teamshake','shout-relay','relay','finger-relay','nickname','bomb','sos','tugofwar','tap','watermelon','numinput','mental']}
 };
 window.THEME_ORDER=['ai','vs','escape','solo','teamrelay'];
