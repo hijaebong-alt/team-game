@@ -84,14 +84,14 @@ registerGame({
    if(round>=(g.count)){g.done=true;g.scores=g.teams.map(tm=>tm.scores.reduce((a,b)=>a+(Number(b)||0),0));c.set(g);renderGame();return}
    if(round>=0&&elapsed%TURN_MS>=SHOUT_END&&g.scoresRound<round+1){
     g.teams.forEach(tm=>{if(tm.scores[round]==null)tm.scores[round]=liveReading(tm.order[round],round)});
-    g.scoresRound=round+1;lastSet=NOW();c.set(g);
+    g.scoresRound=round+1;c.set(g);
    }
    draw();
   });
   c.every(()=>{
    if(!g||g.setup){updateReady();return}
    const elapsed=NOW()-g.startAt,round=Math.floor(elapsed/TURN_MS);
-   if(!g.done&&round>=g.count){g.done=true;g.scores=g.teams.map(tm=>tm.scores.reduce((a,b)=>a+b,0));c.set(g);renderGame();return}
+   if(!g.done&&round>=g.count){g.done=true;g.scores=g.teams.map(tm=>tm.scores.reduce((a,b)=>a+(Number(b)||0),0));c.set(g);renderGame();return}
    if(!g.done&&round>=0&&elapsed%TURN_MS>=SHOUT_END&&g.scoresRound<round+1){
     g.teams.forEach(tm=>{if(tm.scores[round]==null)tm.scores[round]=liveReading(tm.order[round],round)});
     g.scoresRound=round+1;c.set(g);
