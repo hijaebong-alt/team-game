@@ -4,7 +4,7 @@ window.THEMES={
  ai:{id:'ai',emoji:'🤖',title:'AI와의 전쟁',sub:'AI 시대, 인간이 힘을 모아 이겨낸다',
   colors:['#0b1230','#2a3b8f'],opening:true,
   desc:'AI가 인류의 미래를 위협하고 있습니다. 팀원의 힘을 모아 AI의 봉쇄를 뚫고 인류의 반격을 이끌어 보세요. (각 게임 파일에 들어 있는 기본 상황 설명을 사용하고, 시작할 때 오프닝 영상이 나옵니다.)',
-  games:['teamshake','updown','tap','money','nickname','tugofwar','numinput','elevator','mental','manse','sos','relay','finger-relay']},
+  games:['teamshake','updown','tap','money','nickname','tugofwar','numinput','elevator','mental','manse','sos','relay','ski-relay']},
  vs:{id:'vs',emoji:'⚔️',title:'팀 vs 팀',sub:'우리 팀이 최고! 팀 대항 승부',
   colors:['#4a1010','#d9531e'],opening:false,
   desc:'순수한 팀 대항전입니다. 같은 게임, 같은 조건에서 팀의 실력과 호흡을 겨뤄 보세요. 팀 평균으로 순위를 정하니 모두가 주인공입니다.',
@@ -19,21 +19,22 @@ window.THEMES={
   games:['shake','teamshake','updown','time','react','stop','tap','dir','bal','luck','color','money','numinput','mental']},
  teamrelay:{id:'teamrelay',emoji:'🏃',title:'팀 릴레이',sub:'바통을 이어 받아 팀 기록을 완성!',
   colors:['#123b32','#209b72'],opening:false,
-  desc:'한 사람의 기록으로 끝나지 않는 12종 팀 릴레이 테마입니다. 이어 흔들기·이어 지르기·이어달리기처럼 주자가 차례로 바통을 잇는 게임을 중심으로, 폭탄 돌리기와 팀 협동 게임을 모았습니다.',
-  games:['teamshake','shout-relay','relay','finger-relay','nickname','bomb','sos','tugofwar','tap','watermelon','numinput','mental']}
+  desc:'한 사람의 기록으로 끝나지 않는 13종 팀 릴레이 테마입니다. 이어 흔들기·이어 지르기·이어달리기처럼 주자가 차례로 바통을 잇는 게임을 중심으로, 폭탄 돌리기와 팀 협동 게임을 모았습니다.',
+  games:['teamshake','shout-relay','ski-relay','relay','finger-relay','nickname','bomb','sos','tugofwar','tap','watermelon','numinput','mental']}
 };
 window.THEME_ORDER=['ai','vs','escape','solo','teamrelay'];
 
 /* 게임 이름(첫 화면에서 목록을 보여 줄 때 사용) */
-window.NAMES={welcome:'환영하기',shake:'빠르게 흔들기',teamshake:'이어 흔들기','shout-relay':'이어 지르기',bomb:'폭탄 돌리기',updown:'위아래로 움직이기',time:'타이밍 클릭',react:'반응 속도',stop:'멈추기 게임',tap:'화면 연속 터치',
+window.NAMES={welcome:'환영하기',shake:'빠르게 흔들기',teamshake:'이어 흔들기','shout-relay':'이어 지르기','ski-relay':'스키 릴레이',bomb:'폭탄 돌리기',updown:'위아래로 움직이기',time:'타이밍 클릭',react:'반응 속도',stop:'멈추기 게임',tap:'화면 연속 터치',
  dir:'방향 따라 하기',bal:'균형 잡기',luck:'운 시험',color:'색깔 맞추기',watermelon:'수박 자르기',money:'떨어지는 돈 받기',nickname:'별칭 빨리 누르기',
  tugofwar:'줄다리기',numinput:'숫자 입력 게임',elevator:'엘리베이터 합의',mental:'암산 게임',manse:'함성 게임',sos:'SOS 신호 보내기',relay:'이어달리기','finger-relay':'손가락 이어달리기'};
 
 /* 테마별 상황 설명: 'ai' 테마는 각 게임 파일의 story 를 그대로 쓰므로 여기에 없습니다.
    게임이 STORIES[테마][게임id] 에 없으면 THEME_FALLBACK[테마] 문구가 나옵니다. */
 window.STORIES={
- teamrelay:{'shout-relay':'한 사람씩 차례로 힘껏 외치세요. 주자별 데시벨을 누적해 가장 큰 팀 함성을 만드는 릴레이입니다.'},
+ teamrelay:{'shout-relay':'한 사람씩 차례로 힘껏 외치세요. 주자별 데시벨을 누적해 가장 큰 팀 함성을 만드는 릴레이입니다.','ski-relay':'같은 설원 코스를 팀 주자들이 한 구간씩 이어 달립니다. 나무와 바위를 피하고 바통을 넘겨 먼저 결승선에 도착하세요.'},
  vs:{
+  'ski-relay':'두 팀이 같은 설원 코스를 주자 릴레이로 달립니다. 좌우로 기울여 나무와 바위를 피하고, 마지막 주자까지 먼저 결승선에 도착하세요.',
   shake:'두 팀의 풍선 대결! 팀원 모두가 폰을 힘껏 흔들어 우리 팀 풍선을 가장 크게 부풀리세요. 제일 크게 키운 팀이 승리합니다.',
   updown:'팀별 로켓 발사 대결! 폰을 위아래로 움직여 우리 팀 로켓을 가장 높이 쏘아 올리세요.',
   tap:'벽돌 탑 쌓기 대결! 팀원 모두가 화면을 쉬지 않고 두드려 우리 팀 탑을 가장 높이 쌓으세요.',
