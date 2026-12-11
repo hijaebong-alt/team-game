@@ -5,36 +5,40 @@ const COLORS=['#e24b4a','#378add','#c98f00','#2f9e55'];
 const TEAM_NAMES=['빨강','파랑','노랑','초록'];
 const TURN_MS=8000,LEAD_MS=3000,SHOUT_END=7000;
 const fmt=v=>Number(v||0).toFixed(1)+' dB';
+const shuffle=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
 registerGame({
  id:'shout-relay',
  order:25,
  name:'이어 지르기',
  story:'팀원들이 차례로 함성을 이어 외칩니다! 한 사람씩 바통을 이어받아 팀의 함성을 쌓고, 마지막 주자까지 힘껏 외쳐 가장 큰 누적 함성을 만들어 보세요!',
- desc:'팀원 한 명씩 차례대로 4초간 외치고, 각 주자가 기록한 주변 소음 대비 최고 음량(dB)을 더해 팀 점수를 만듭니다. 진행자 화면에 주자별 기록과 누적 합계가 실시간으로 표시됩니다. 팀마다 참가 인원이 같아야 공정하게 비교할 수 있습니다. 마이크를 허용하고, 폰을 입에서 비슷한 거리에 두고 외쳐 주세요. 상대 dB 점수의 합계가 높은 팀이 이깁니다.',
+ desc:'팀원 한 명씩 차례대로 4초간 외치고, 각 주자가 기록한 주변 소음 대비 최고 음량(dB)을 더해 팀 점수를 만듭니다. 진행자 화면에 주자별 기록과 누적 합계가 실시간으로 표시됩니다. 팀별 인원수가 다르면 인원이 적은 팀에 맞춰 각 팀에서 같은 수의 주자를 무작위로 선정하고, 나머지는 응원합니다. 마이크를 허용하고, 폰을 입에서 비슷한 거리에 두고 외쳐 주세요. 상대 dB 점수의 합계가 높은 팀이 이깁니다.',
  hi:true,
  fmt,
  host(c){
   const fin=()=>document.querySelector('#fin');
-  const players=Array.from({length:c.n},(_,t)=>c.players.filter(p=>p.team===t));
-  const counts=players.map(a=>a.length),unassigned=c.players.filter(p=>p.team==null);
-  const valid=c.players.length>=2&&!unassigned.length&&counts.length>=2&&counts[0]>0&&counts.every(x=>x===counts[0]);
-  let g=null,results=[],lastSet=0;
+  const allTeams=Array.from({length:c.n},(_,t)=>c.players.filter(p=>p.team===t));
+  const unassigned=c.players.filter(p=>p.team==null),targetCount=allTeams.length?Math.min(...allTeams.map(a=>a.length)):0;
+  const players=allTeams.map(a=>shuffle(a).slice(0,targetCount)),counts=players.map(a=>a.length);
+  const selectedIds=new Set(players.flatMap(a=>a.map(p=>p.id)));
+  const valid=c.players.length>=2&&!unassigned.length&&players.length>=2&&targetCount>0&&counts.every(x=>x===targetCount);
+  let g={setup:true,count:targetCount,done:false,scoresRound:0,teams:players.map(ps=>({order:ps.map(p=>p.id),names:ps.map(p=>p.name),scores:Array(targetCount).fill(null)}))},results=[];
+  c.set(g);
   const readySet=()=>new Set(results.filter(r=>r.ready===1).map(r=>r.uid));
   const renderSetup=()=>{
    if(fin())fin().disabled=true;
    c.el.innerHTML='<div style="padding:14px;text-align:left"><h2 style="margin:0 0 8px">📣 이어 지르기</h2>'
     +'<p>팀원들이 한 명씩 차례대로 외치고 각 주자의 데시벨을 더합니다.</p>'
-    +players.map((ps,t)=>'<p style="margin:5px 0;color:'+COLORS[t]+'"><b>'+TEAM_NAMES[t]+' 팀</b> · '+ps.length+'명</p>').join('')
-    +(valid?'<p class="mu">각 팀 인원이 같아야 시작할 수 있습니다. 모든 참가자가 마이크를 허용하면 시작 버튼이 열립니다.</p>'
-     :'<p style="color:#e24b4a">진행하려면 2팀 이상에 참가자를 모두 배정하고, 모든 팀 인원을 같게 맞춰 주세요.</p>')
+    +allTeams.map((ps,t)=>'<p style="margin:5px 0;color:'+COLORS[t]+'"><b>'+TEAM_NAMES[t]+' 팀</b> · '+ps.length+'명 중 '+(valid?players[t].length:0)+'명 참가'+(valid&&ps.length>targetCount?' · '+(ps.length-targetCount)+'명은 응원':'')+'</p>').join('')
+    +(valid?'<p class="mu">인원수가 다른 팀은 가장 적은 팀에 맞춰 주자를 무작위로 뽑았습니다. 선택된 '+targetCount+'명씩이 플레이하며, 모든 주자가 마이크를 허용하면 시작할 수 있습니다.</p>'
+     :'<p style="color:#e24b4a">진행하려면 2팀 이상에 참가자를 배정하고, 모든 참가자를 팀에 배정해 주세요.</p>')
     +'<p id="srReady" class="mu">마이크 준비 확인 중…</p><button id="srStart" class="p w" '+(!valid?'disabled':'')+'>모든 참가자의 준비를 기다리는 중</button></div>';
    updateReady();
   };
   const updateReady=()=>{
    if(g)return;
-   const ready=readySet(),el=c.el.querySelector('#srReady'),btn=c.el.querySelector('#srStart');
-   if(el)el.textContent='마이크 준비 완료 '+ready.size+' / '+c.players.length+'명';
-   if(btn){btn.disabled=!valid||ready.size<c.players.length;btn.textContent=ready.size<c.players.length?'마이크 허용을 기다리는 중':'▶ 이어 지르기 시작'}
+   const ready=readySet(),readyCount=[...selectedIds].filter(uid=>ready.has(uid)).length,el=c.el.querySelector('#srReady'),btn=c.el.querySelector('#srStart');
+   if(el)el.textContent='선정된 주자 마이크 준비 '+readyCount+' / '+selectedIds.size+'명';
+   if(btn){btn.disabled=!valid||readyCount<selectedIds.size;btn.textContent=readyCount<selectedIds.size?'선정된 주자의 마이크 허용을 기다리는 중':'▶ 이어 지르기 시작'}
   };
   const liveReading=(uid,round)=>{
    const r=results.find(x=>x.uid===uid&&x.round===round&&typeof x.db==='number');
@@ -71,7 +75,7 @@ registerGame({
   };
   c.onResults(rs=>{
    results=rs;
-   if(!g){updateReady();return}
+   if(!g||g.setup){updateReady();return}
    if(g.done)return;
    const elapsed=NOW()-g.startAt;
    const round=Math.floor(elapsed/TURN_MS);
@@ -83,7 +87,7 @@ registerGame({
    draw();
   });
   c.every(()=>{
-   if(!g){updateReady();return}
+   if(!g||g.setup){updateReady();return}
    const elapsed=NOW()-g.startAt,round=Math.floor(elapsed/TURN_MS);
    if(!g.done&&round>=g.count){g.done=true;g.scores=g.teams.map(tm=>tm.scores.reduce((a,b)=>a+b,0));c.set(g);renderGame();return}
    if(!g.done&&round>=0&&elapsed%TURN_MS>=SHOUT_END&&g.scoresRound<round+1){
@@ -94,7 +98,7 @@ registerGame({
   },100);
   renderSetup();
   c.el.querySelector('#srStart').onclick=()=>{
-   const n=counts[0],startAt=NOW()+7000;
+   const n=targetCount,startAt=NOW()+7000;
    g={startAt,count:n,done:false,scoresRound:0,teams:players.map(ps=>({order:ps.map(p=>p.id),names:ps.map(p=>p.name),scores:Array(n).fill(null)}))};
    results=[];c.set(g);renderGame();
   };
