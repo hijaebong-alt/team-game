@@ -24,6 +24,7 @@ registerGame({
   let g={setup:true,count:targetCount,done:false,scoresRound:0,teams:players.map(ps=>({order:ps.map(p=>p.id),names:ps.map(p=>p.name),scores:Array(targetCount).fill(null)}))},results=[];
   c.set(g);
   const readySet=()=>new Set(results.filter(r=>r.ready===1).map(r=>r.uid));
+  const lockFinish=()=>{const b=fin();if(b)b.disabled=!(g&&g.done)};
   const renderSetup=()=>{
    if(fin())fin().disabled=true;
    c.el.innerHTML='<div style="padding:14px;text-align:left"><h2 style="margin:0 0 8px">📣 이어 지르기</h2>'
@@ -35,7 +36,7 @@ registerGame({
    updateReady();
   };
   const updateReady=()=>{
-   if(g)return;
+   if(g&&!g.setup)return;
    const ready=readySet(),readyCount=[...selectedIds].filter(uid=>ready.has(uid)).length,el=c.el.querySelector('#srReady'),btn=c.el.querySelector('#srStart');
    if(el)el.textContent='선정된 주자 마이크 준비 '+readyCount+' / '+selectedIds.size+'명';
    if(btn){btn.disabled=!valid||readyCount<selectedIds.size;btn.textContent=readyCount<selectedIds.size?'선정된 주자의 마이크 허용을 기다리는 중':'▶ 이어 지르기 시작'}
@@ -45,6 +46,7 @@ registerGame({
    return r?Math.max(0,Math.min(60,r.db)):0;
   };
   const renderGame=()=>{
+   lockFinish();
    const sec=Math.max(0,Math.ceil((g.startAt-NOW())/1000));
    c.el.innerHTML='<div style="padding:10px;text-align:left"><h2 id="srTitle" style="margin:0 0 4px"></h2>'
     +'<p id="srClock" class="mu" style="margin:0 0 8px"></p>'
@@ -79,7 +81,7 @@ registerGame({
    if(g.done)return;
    const elapsed=NOW()-g.startAt;
    const round=Math.floor(elapsed/TURN_MS);
-   if(round>=(g.count)){g.done=true;g.scores=g.teams.map(tm=>tm.scores.reduce((a,b)=>a+b,0));c.set(g);renderGame();return}
+   if(round>=(g.count)){g.done=true;g.scores=g.teams.map(tm=>tm.scores.reduce((a,b)=>a+(Number(b)||0),0));c.set(g);renderGame();return}
    if(round>=0&&elapsed%TURN_MS>=SHOUT_END&&g.scoresRound<round+1){
     g.teams.forEach(tm=>{if(tm.scores[round]==null)tm.scores[round]=liveReading(tm.order[round],round)});
     g.scoresRound=round+1;lastSet=NOW();c.set(g);
