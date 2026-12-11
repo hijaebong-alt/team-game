@@ -25,7 +25,7 @@ window.THEMES={
 window.THEME_ORDER=['ai','vs','escape','solo','teamrelay'];
 
 /* 게임 이름(첫 화면에서 목록을 보여 줄 때 사용) */
-window.NAMES={welcome:'환영하기',shake:'빠르게 흔들기',teamshake:'이어 흔들기','shout-relay':'이어 지르기',updown:'위아래로 움직이기',time:'타이밍 클릭',react:'반응 속도',stop:'멈추기 게임',tap:'화면 연속 터치',
+window.NAMES={welcome:'환영하기',shake:'빠르게 흔들기',teamshake:'이어 흔들기','shout-relay':'이어 지르기',bomb:'폭탄 돌리기',updown:'위아래로 움직이기',time:'타이밍 클릭',react:'반응 속도',stop:'멈추기 게임',tap:'화면 연속 터치',
  dir:'방향 따라 하기',bal:'균형 잡기',luck:'운 시험',color:'색깔 맞추기',watermelon:'수박 자르기',money:'떨어지는 돈 받기',nickname:'별칭 빨리 누르기',
  tugofwar:'줄다리기',numinput:'숫자 입력 게임',elevator:'엘리베이터 합의',mental:'암산 게임',manse:'함성 게임',sos:'SOS 신호 보내기',relay:'이어달리기','finger-relay':'손가락 이어달리기'};
 
