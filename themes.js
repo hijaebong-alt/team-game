@@ -4,23 +4,23 @@ window.THEMES={
  ai:{id:'ai',emoji:'🤖',title:'AI와의 전쟁',sub:'AI 시대, 인간이 힘을 모아 이겨낸다',
   colors:['#0b1230','#2a3b8f'],opening:true,
   desc:'AI가 인류의 미래를 위협하고 있습니다. 팀원의 힘을 모아 AI의 봉쇄를 뚫고 인류의 반격을 이끌어 보세요. (각 게임 파일에 들어 있는 기본 상황 설명을 사용하고, 시작할 때 오프닝 영상이 나옵니다.)',
-  games:['teamshake','updown','tap','money','nickname','tugofwar','numinput','elevator','mental','manse','sos','relay','ski-relay']},
+  games:['welcome','teamshake','updown','tap','nickname','tugofwar','numinput','elevator','mental','manse','sos','relay','ski-relay']},
  vs:{id:'vs',emoji:'⚔️',title:'팀 vs 팀',sub:'우리 팀이 최고! 팀 대항 승부',
   colors:['#4a1010','#d9531e'],opening:false,
   desc:'순수한 팀 대항전입니다. 같은 게임, 같은 조건에서 팀의 실력과 호흡을 겨뤄 보세요. 팀 평균으로 순위를 정하니 모두가 주인공입니다.',
-  games:['shake','teamshake','updown','tap','react','stop','color','money','luck','tugofwar','relay','ski-relay','finger-relay','manse','mental','nickname']},
+  games:['welcome','shake','teamshake','updown','tap','react','stop','color','money','luck','tugofwar','relay','ski-relay','finger-relay','manse','mental','nickname']},
  escape:{id:'escape',emoji:'🔐',title:'방탈출',sub:'단서를 풀고 제한 시간 안에 탈출하라',
   colors:['#2a1a05','#8a5a14'],opening:false,
   desc:'잠긴 방에서 탈출하려면 팀원 모두의 기억력, 계산력, 눈치가 필요합니다. 퍼즐을 하나씩 풀고 함께 문을 열어 보세요.',
-  games:['numinput','mental','dir','nickname','stop','time','color','elevator','sos','bal','luck']},
+  games:['welcome','numinput','mental','dir','nickname','stop','time','color','elevator','sos','bal','luck']},
  solo:{id:'solo',emoji:'🦸',title:'1 VS 팀',sub:'혼자서 팀 전체의 기록에 도전!',
   colors:['#15304a','#3976b8'],opening:false,
   desc:'한 명은 한 팀에 혼자, 나머지는 반대 팀에 배정해 겨루는 테마입니다. 진행자는 2팀을 선택한 뒤 팀 설정에서 한 명을 한 팀에, 나머지 참가자를 다른 팀에 배정하세요. 각자 같은 게임을 플레이하며 팀별 평균 기록으로 승부하므로 인원수가 달라도 공정하게 비교할 수 있습니다.',
-  games:['shake','teamshake','updown','time','react','stop','tap','dir','bal','luck','color','money','numinput','mental']},
+  games:['welcome','shake','teamshake','updown','time','react','stop','tap','dir','bal','luck','color','money','numinput','mental']},
  teamrelay:{id:'teamrelay',emoji:'🏃',title:'팀 릴레이',sub:'바통을 이어 받아 팀 기록을 완성!',
   colors:['#123b32','#209b72'],opening:false,
   desc:'한 사람의 기록으로 끝나지 않는 13종 팀 릴레이 테마입니다. 이어 흔들기·이어 지르기·이어달리기처럼 주자가 차례로 바통을 잇는 게임을 중심으로, 폭탄 돌리기와 팀 협동 게임을 모았습니다.',
-  games:['teamshake','shout-relay','ski-relay','relay','finger-relay','nickname','bomb','sos','tugofwar','tap','watermelon','numinput','mental']}
+  games:['welcome','teamshake','shout-relay','ski-relay','relay','finger-relay','nickname','bomb','sos','tugofwar','tap','watermelon','numinput','mental']}
 };
 window.THEME_ORDER=['ai','vs','escape','solo','teamrelay'];
 
