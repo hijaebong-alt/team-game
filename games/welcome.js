@@ -13,7 +13,7 @@ registerGame({
  /* ---- 진행자 화면: 환영 손짓과 박자 ---- */
  host(c){
   if(!c.onResults){c.el.innerHTML='<p style="color:#e24b4a">index.html이 예전 버전입니다. 최신 index.html을 올린 뒤 Ctrl+F5로 새로고침하세요.</p>';return}
-  const BPM=84,BEATS=24,PRE=10,T=60000/BPM;     // 박자 속도, 박자 수, 시작 전 준비(초)
+  const BPM=92,BEATS=24,PRE=10,T=60000/BPM;     // 박자 속도, 박자 수, 시작 전 준비(초)
   const COL=['#e24b4a','#378add','#c98f00','#2f9e55'],TN=['빨강','파랑','노랑','초록'];
   const t0=NOW()+PRE*1000;
   c.set({t0,T,beats:BEATS});
