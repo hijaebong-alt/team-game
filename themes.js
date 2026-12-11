@@ -8,7 +8,7 @@ window.THEMES={
  vs:{id:'vs',emoji:'⚔️',title:'팀 vs 팀',sub:'우리 팀이 최고! 팀 대항 승부',
   colors:['#4a1010','#d9531e'],opening:false,
   desc:'순수한 팀 대항전입니다. 같은 게임, 같은 조건에서 팀의 실력과 호흡을 겨뤄 보세요. 팀 평균으로 순위를 정하니 모두가 주인공입니다.',
-  games:['shake','teamshake','updown','tap','react','stop','color','money','luck','tugofwar','relay','finger-relay','manse','mental','nickname']},
+  games:['shake','teamshake','updown','tap','react','stop','color','money','luck','tugofwar','relay','ski-relay','finger-relay','manse','mental','nickname']},
  escape:{id:'escape',emoji:'🔐',title:'방탈출',sub:'단서를 풀고 제한 시간 안에 탈출하라',
   colors:['#2a1a05','#8a5a14'],opening:false,
   desc:'잠긴 방에서 탈출하려면 팀원 모두의 기억력, 계산력, 눈치가 필요합니다. 퍼즐을 하나씩 풀고 함께 문을 열어 보세요.',
