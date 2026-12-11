@@ -23,5 +23,6 @@
   "sos.js",
   "relay.js",
   "finger-relay.js",
-  "bomb.js"
+  "bomb.js",
+  "ski-relay.js"
 ]
