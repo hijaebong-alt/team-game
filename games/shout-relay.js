@@ -104,37 +104,35 @@ registerGame({
   };
  },
  run(c){
+  let stream=null,ac=null,an=null,buf=null,g=null,ready=false,sent=false,base=[],peak=0,lastLive=0,lastRound=-1;
+  const stopMic=()=>{try{stream&&stream.getTracks().forEach(t=>t.stop())}catch(e){}try{ac&&ac.close()}catch(e){}};
+  const finish=()=>{if(sent||!g||!g.done)return;sent=true;stopMic();c.stop();c.submit(Number(g.scores[c.team]||0))};
   c.ready(async()=>{
-   let stream=null,ac=null,an=null,buf=null,g=null,ready=false,failed=false,sent=false,base=[],peak=0,lastLive=0,lastRound=-1;
+   const selected=!!(g&&g.setup&&g.teams&&g.teams[c.team]&&g.teams[c.team].order.includes(c.uid));
+   if(g&&g.setup&&!selected){c.ga.innerHTML='<p class="big">이번 게임은 응원합니다 🙌</p><p class="mu">인원수가 적은 팀에 맞춰 주자를 선정했습니다.</p>';return}
    c.ga.innerHTML='<div style="text-align:center;padding:12px"><p id="srStatus" class="mu">마이크 권한을 확인하는 중입니다.</p><div id="srCue" style="font-size:34px;font-weight:800;margin:12px"></div><div style="height:22px;background:var(--bd);border-radius:99px;overflow:hidden"><div id="srBar" style="height:100%;width:0;background:linear-gradient(90deg,#2f9e55,#ffc107,#e24b4a)"></div></div><p id="srDb" class="big" style="font-size:40px;margin:8px 0">0.0 dB</p><p id="srHint" class="mu"></p><button id="srRetry" class="p w" style="display:none">마이크 다시 허용</button></div>';
    const set=(sel,val)=>{const e=$(sel);if(e)e.textContent=val};
-   const meter=()=>{if(!an)return -90;an.getFloatTimeDomainData(buf);let s=0;for(let i=0;i<buf.length;i++)s+=buf[i]*buf[i];return 20*Math.log10(Math.max(Math.sqrt(s/buf.length),1e-7))};
-   const stop=()=>{try{stream&&stream.getTracks().forEach(t=>t.stop())}catch(e){}try{ac&&ac.close()}catch(e){}};
+   const meter=()=>{if(!an)return -90;an.getFloatTimeDomainData(buf);let v=0;for(let i=0;i<buf.length;i++)v+=buf[i]*buf[i];return 20*Math.log10(Math.max(Math.sqrt(v/buf.length),1e-7))};
    const enableMic=async()=>{
     try{
      stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
      ac=new(window.AudioContext||window.webkitAudioContext)();await ac.resume();
      an=ac.createAnalyser();an.fftSize=2048;ac.createMediaStreamSource(stream).connect(an);buf=new Float32Array(an.fftSize);
-     ready=true;failed=false;set('#srStatus','마이크 준비 완료 · 주자 순서를 기다리세요');c.live(0,{ready:1});
-     const b=$('#srRetry');if(b)b.style.display='none';
+     ready=true;set('#srStatus','마이크 준비 완료 · 주자 순서를 기다리세요');c.live(0,{ready:1});
+     const btn=$('#srRetry');if(btn)btn.style.display='none';
     }catch(e){
-     failed=true;ready=false;set('#srStatus','마이크를 사용할 수 없습니다. 브라우저에서 마이크 권한을 허용해 주세요.');
-     const b=$('#srRetry');if(b){b.style.display='block';b.onclick=()=>enableMic()}
+     ready=false;set('#srStatus','마이크를 사용할 수 없습니다. 브라우저에서 마이크 권한을 허용해 주세요.');
+     const btn=$('#srRetry');if(btn){btn.style.display='block';btn.onclick=()=>enableMic()}
     }
    };
-   const finish=()=>{
-    if(sent||!g||!g.done)return;
-    sent=true;stop();c.stop();c.submit(Number(g.scores[c.team]||0));
-   };
-   c.watch(state=>{g=state;if(g&&g.done)finish();});
    await enableMic();
    c.every(()=>{
-    if(!ready||!g)return;
+    if(!ready||!g||g.setup)return;
     const now=NOW(),elapsed=now-g.startAt,round=Math.floor(elapsed/TURN_MS),idx=g.teams[c.team].order.indexOf(c.uid);
-    let db=0,active=round>=0&&round<g.count&&idx===round&&elapsed%TURN_MS>=LEAD_MS&&elapsed%TURN_MS<SHOUT_END;
+    const active=round>=0&&round<g.count&&idx===round&&elapsed%TURN_MS>=LEAD_MS&&elapsed%TURN_MS<SHOUT_END;
     if(base.length<100){const n=meter();if(n>-89)base.push(n)}
-    if(active){const floor=base.length?base.slice().sort((a,b)=>a-b)[Math.floor(base.length*.2)]:-60;db=Math.max(0,Math.min(60,meter()-floor));peak=Math.max(peak,db)}
     if(round!==lastRound&&round>=0){lastRound=round;peak=0}
+    if(active){const floor=base.length?base.slice().sort((x,y)=>x-y)[Math.floor(base.length*.2)]:-60;peak=Math.max(peak,Math.max(0,Math.min(60,meter()-floor)))}
     if(g.startAt>now)set('#srCue','출발까지 '+Math.ceil((g.startAt-now)/1000)+'초');
     else if(round>=g.count)set('#srCue','결과 정리 중');
     else if(active)set('#srCue','📣 크게 외치세요!');
@@ -145,6 +143,12 @@ registerGame({
     set('#srHint',idx<0?'관전 중':idx<round?'내 차례 완료':idx===round?'내 차례입니다':'내 차례를 기다리세요');
     if(active&&performance.now()-lastLive>120){lastLive=performance.now();c.live(0,{ready:1,round,db:Math.round(peak*10)/10})}
    },80);
+  });
+  c.watch(state=>{
+   g=state;
+   if(g&&g.setup&&g.teams&&g.teams[c.team]&&!g.teams[c.team].order.includes(c.uid))
+    c.ga.innerHTML='<p class="big">이번 게임은 응원합니다 🙌</p><p class="mu">인원이 적은 팀에 맞춰 주자가 선정되었습니다.</p>';
+   if(g&&g.done)finish();
   });
  }
 });
