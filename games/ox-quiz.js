@@ -26,7 +26,7 @@ registerGame({
   const next=()=>{round++;if(round>=7){phase='end';document.querySelector('#q').textContent='🎉 7문제 완료';document.querySelector('#msg').textContent='결과 공개를 눌러 점수를 확정하세요';publish({end:true});return}
    answersClear();open=true;phase='ask';const q=questions[round];
    document.querySelector('#rd').textContent='문제 '+(round+1)+' / 7 · 8초 안에 선택';document.querySelector('#q').textContent=q.q;
-   document.querySelector('#msg').textContent='O 또는 X를 선택하세요';publish({q:q.q});handle=c.after(close,8000);
+   document.querySelector('#msg').textContent='O 또는 X를 선택하세요';publish({});handle=c.after(close,8000);
   };
   const answersClear=()=>{Object.keys(answers).forEach(k=>delete answers[k])};
   teamView();document.querySelector('#q').textContent='준비되면 곧 시작합니다';publish({r:-1,ph:'ready'});
@@ -42,7 +42,7 @@ registerGame({
   const draw=()=>{const b=document.querySelector('#box');if(!b||!g)return;
    if(g.end){finish();b.innerHTML='<p class="big">🎉</p><p style="text-align:center">퀴즈가 끝났습니다. 진행자 화면을 보세요!</p>';return}
    if(g.ph!=='ask'){b.innerHTML='<p class="mu" style="text-align:center">곧 시작합니다. 진행자 화면을 보세요!</p>';return}
-   const head='<p class="mu" style="text-align:center">문제 '+(g.r+1)+' / 7</p><p style="font-size:24px;font-weight:750;text-align:center">'+esc(g.q||'진행자 화면을 보세요')+'</p>';
+   const head='<p class="mu" style="text-align:center">문제 '+(g.r+1)+' / 7</p><p style="font-size:24px;font-weight:750;text-align:center">'+'진행자 화면의 문제를 보고 정답을 고르세요'+'</p>';
    if(mine[g.r]!==undefined){b.innerHTML=head+'<p class="big" style="text-align:center">'+(mine[g.r]?'O':'X')+' 제출 완료</p><p class="mu" style="text-align:center">정답 공개를 기다려 주세요</p>';return}
    b.innerHTML=head+'<div style="display:flex;gap:12px"><button class="p" id="oxo" style="flex:1;height:100px;font-size:42px">O</button><button id="oxx" style="flex:1;height:100px;font-size:42px">X</button></div>';
    const send=v=>{mine[g.r]=v;k++;c.live(0,{r:g.r,ox:v,k});draw()};document.querySelector('#oxo').onclick=()=>send(true);document.querySelector('#oxx').onclick=()=>send(false);
