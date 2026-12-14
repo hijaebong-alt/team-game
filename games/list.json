@@ -24,5 +24,7 @@
   "relay.js",
   "finger-relay.js",
   "bomb.js",
-  "ski-relay.js"
+  "ski-relay.js",
+  "ox-quiz.js",
+  "nonsense-quiz.js"
 ]
