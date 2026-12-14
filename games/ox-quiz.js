@@ -26,7 +26,7 @@ registerGame({
   const next=()=>{round++;if(round>=7){phase='end';document.querySelector('#q').textContent='🎉 7문제 완료';document.querySelector('#msg').textContent='결과 공개를 눌러 점수를 확정하세요';publish({end:true});return}
    answersClear();open=true;phase='ask';const q=questions[round];
    document.querySelector('#rd').textContent='문제 '+(round+1)+' / 7 · 8초 안에 선택';document.querySelector('#q').textContent=q.q;
-   document.querySelector('#msg').textContent='O 또는 X를 선택하세요';publish({});handle=c.after(close,8000);
+   document.querySelector('#msg').textContent='O 또는 X를 선택하세요';publish({q:q.q});handle=c.after(close,8000);
   };
   const answersClear=()=>{Object.keys(answers).forEach(k=>delete answers[k])};
   teamView();document.querySelector('#q').textContent='준비되면 곧 시작합니다';publish({r:-1,ph:'ready'});
@@ -38,7 +38,7 @@ registerGame({
  run(c){
   const mine={};let g=null,sent=false,k=0;
   c.ga.innerHTML='<div id="box"></div>';c.live(0);
-  const finish=()=>{if(sent)return;sent=true;c.stop();const n=g&&g.score?g.score[c.team]||0:0;c.submit(n*10)};
+  const finish=()=>{if(sent)return;sent=true;c.stop();const n=g&&g.score?g.score[c.team]||0:0;c.submit(n)};
   const draw=()=>{const b=document.querySelector('#box');if(!b||!g)return;
    if(g.end){finish();b.innerHTML='<p class="big">🎉</p><p style="text-align:center">퀴즈가 끝났습니다. 진행자 화면을 보세요!</p>';return}
    if(g.ph!=='ask'){b.innerHTML='<p class="mu" style="text-align:center">곧 시작합니다. 진행자 화면을 보세요!</p>';return}
