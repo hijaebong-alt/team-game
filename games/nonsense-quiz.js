@@ -7,7 +7,7 @@ const norm=s=>String(s==null?'':s).toLowerCase().replace(/[\s\p{P}\p{S}]/gu,'');
 registerGame({
  id:'nonsense-quiz',order:28,name:'넌센스 문제 빨리 풀기',
  story:'재치 있는 답을 가장 먼저 외쳐 보세요! 팀에서 빠른 정답을 내면 점수를 가져갑니다.',
- desc:'100개의 짧은 넌센스 문제 중 매번 다른 7문제가 무작위로 나옵니다. 문제마다 15초 동안 답을 입력하세요. 한 문항에서 가장 먼저 정답을 제출한 참가자의 팀이 1점을 얻습니다. 틀린 답은 점수가 없으며, 팀 누적 점수가 가장 높은 팀이 승리합니다.',
+ desc:'100개의 짧은 넌센스 문제 중 매번 다른 7문제가 무작위로 나옵니다. 문제는 진행자 화면에만 표시되고 참가자는 휴대폰에 답을 입력합니다. 문제마다 15초 동안 답을 입력하세요. 한 문항에서 가장 먼저 정답을 제출한 참가자의 팀이 1점을 얻습니다. 틀린 답은 점수가 없으며, 팀 누적 점수가 가장 높은 팀이 승리합니다.',
  hi:true,fmt:v=>v+'점',
  host(c){
   const mem=c.players.filter(p=>p.team!=null&&p.team<c.n),questions=shuffle(BANK.slice()).slice(0,7);
