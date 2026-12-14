@@ -20,18 +20,23 @@ window.THEMES={
  teamrelay:{id:'teamrelay',emoji:'🏃',title:'팀 릴레이',sub:'바통을 이어 받아 팀 기록을 완성!',
   colors:['#123b32','#209b72'],opening:false,
   desc:'한 사람의 기록으로 끝나지 않는 13종 팀 릴레이 테마입니다. 이어 흔들기·이어 지르기·이어달리기처럼 주자가 차례로 바통을 잇는 게임을 중심으로, 폭탄 돌리기와 팀 협동 게임을 모았습니다.',
-  games:['welcome','teamshake','shout-relay','ski-relay','relay','finger-relay','nickname','bomb','sos','tugofwar','tap','watermelon','numinput','mental']}
+  games:['welcome','teamshake','shout-relay','ski-relay','relay','finger-relay','nickname','bomb','sos','tugofwar','tap','watermelon','numinput','mental']},
+ sports:{id:'sports',emoji:'🏅',title:'운동회',sub:'함께 뛰고 응원하는 팀 대항전',
+  colors:['#123b32','#e07a24'],opening:false,
+  desc:'응원과 협동, 순발력을 골고루 담은 운동회 테마입니다. 16개 게임으로 구성해 진행 속도에 따라 약 30~40분 동안 즐길 수 있습니다. 게임 순서와 시범 여부는 대기실에서 조정할 수 있습니다.',
+  games:['welcome','teamshake','tugofwar','relay','ski-relay','finger-relay','shout-relay','ox-quiz','nonsense-quiz','watermelon','sos','manse','tap','nickname','bomb','mental']}
 };
-window.THEME_ORDER=['ai','vs','escape','solo','teamrelay'];
+window.THEME_ORDER=['ai','vs','escape','solo','teamrelay','sports'];
 
 /* 게임 이름(첫 화면에서 목록을 보여 줄 때 사용) */
 window.NAMES={welcome:'환영하기',shake:'빠르게 흔들기',teamshake:'이어 흔들기','shout-relay':'이어 지르기','ski-relay':'스키 릴레이',bomb:'폭탄 돌리기',updown:'위아래로 움직이기',time:'타이밍 클릭',react:'반응 속도',stop:'멈추기 게임',tap:'화면 연속 터치',
- dir:'방향 따라 하기',bal:'균형 잡기',luck:'운 시험',color:'색깔 맞추기',watermelon:'수박 자르기',money:'떨어지는 돈 받기',nickname:'별칭 빨리 누르기',
+ 'ox-quiz':'OX 퀴즈','nonsense-quiz':'넌센스 문제 빨리 풀기',dir:'방향 따라 하기',bal:'균형 잡기',luck:'운 시험',color:'색깔 맞추기',watermelon:'수박 자르기',money:'떨어지는 돈 받기',nickname:'별칭 빨리 누르기',
  tugofwar:'줄다리기',numinput:'숫자 입력 게임',elevator:'엘리베이터 합의',mental:'암산 게임',manse:'함성 게임',sos:'SOS 신호 보내기',relay:'이어달리기','finger-relay':'손가락 이어달리기'};
 
 /* 테마별 상황 설명: 'ai' 테마는 각 게임 파일의 story 를 그대로 쓰므로 여기에 없습니다.
    게임이 STORIES[테마][게임id] 에 없으면 THEME_FALLBACK[테마] 문구가 나옵니다. */
 window.STORIES={
+ sports:{'ox-quiz':'100개의 쉬운 상식 문제 중 7문제를 무작위로 풀어 팀별 정답 수를 겨룹니다.','nonsense-quiz':'재치 있는 답을 가장 먼저 제출해 팀 점수를 얻으세요. 문항별 첫 정답 팀이 1점을 얻습니다.','shout-relay':'주자들이 차례로 힘껏 외쳐 팀 함성을 이어 갑니다.','ski-relay':'팀 주자들이 설원 코스를 한 구간씩 이어 달립니다.'},
  teamrelay:{'shout-relay':'한 사람씩 차례로 힘껏 외치세요. 주자별 데시벨을 누적해 가장 큰 팀 함성을 만드는 릴레이입니다.','ski-relay':'같은 설원 코스를 팀 주자들이 한 구간씩 이어 달립니다. 나무와 바위를 피하고 바통을 넘겨 먼저 결승선에 도착하세요.'},
  vs:{
   'ski-relay':'두 팀이 같은 설원 코스를 주자 릴레이로 달립니다. 좌우로 기울여 나무와 바위를 피하고, 마지막 주자까지 먼저 결승선에 도착하세요.',
@@ -80,5 +85,6 @@ window.THEME_FALLBACK={
  vs:'팀 대항전입니다! 팀원의 힘을 모아 다른 팀보다 더 좋은 기록을 내세요.',
  escape:'방탈출 퍼즐입니다! 팀원의 힘을 모아 단서를 풀고 제한 시간 안에 탈출하세요.',
  solo:'한 명의 도전자와 여러 명의 팀이 겨룹니다! 진행자는 2팀으로 설정하고 한 명을 한 팀에, 나머지를 다른 팀에 배정하세요. 승부는 각 팀의 평균 기록으로 결정됩니다.',
- teamrelay:'팀 릴레이입니다! 팀원들이 차례대로 바통을 이어 받아 목표를 완성하세요.'
+ teamrelay:'팀 릴레이입니다! 팀원들이 차례대로 바통을 이어 받아 목표를 완성하세요.',
+ sports:'운동회 종목입니다! 팀원들과 함께 응원하고 기록을 쌓아 우승을 노리세요.'
 };
