@@ -6,7 +6,7 @@ const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()
 registerGame({
  id:'ox-quiz',order:27,name:'OX 퀴즈',
  story:'운동회 OX 퀴즈가 시작됩니다! 팀원들과 정답을 맞혀 점수를 모으세요.',
- desc:'100개의 쉬운 상식 문제 중 매번 다른 7문제가 무작위로 나옵니다. 각 문제마다 O 또는 X를 고르세요. 제한 시간 뒤 정답을 공개하고, 팀원들이 맞힌 수를 합산합니다. 전체 정답 수가 가장 많은 팀이 승리합니다.',
+ desc:'100개의 쉬운 상식 문제 중 매번 다른 7문제가 무작위로 나옵니다. 문제는 진행자 화면에만 표시되고 참가자는 휴대폰에서 O 또는 X를 고르세요. 제한 시간 뒤 정답을 공개하고, 팀원들이 맞힌 수를 합산합니다. 전체 정답 수가 가장 많은 팀이 승리합니다.',
  hi:true,fmt:v=>v+'개 정답',
  host(c){
   if(!c.onResults){c.el.innerHTML='<p>최신 게임 화면을 새로고침해 주세요.</p>';return}
