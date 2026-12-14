@@ -18,7 +18,7 @@ registerGame({
   const paint=()=>{document.querySelector('#teams').innerHTML=score.map((s,t)=>'<div style="min-width:130px;padding:12px;border:2px solid '+['#e24b4a','#378add','#c98f00','#2f9e55'][t]+';border-radius:14px"><b>'+['빨강','파랑','노랑','초록'][t]+' 팀</b><div style="font-size:34px;font-weight:800">'+s+'점</div></div>').join('')};
   const next=()=>{r++;winner=null;answered.clear();
    if(r>=7){phase='end';document.querySelector('#q').textContent='🎉 7문제 완료';document.querySelector('#msg').textContent='결과 공개를 눌러 점수를 확정하세요';pub({end:true});return}
-   phase='ask';deadline=NOW()+15000;const q=questions[r];document.querySelector('#rd').textContent='문제 '+(r+1)+' / 7 · 15초';document.querySelector('#q').textContent=q.q;document.querySelector('#msg').textContent='가장 먼저 정답을 제출한 팀이 1점';pub({q:q.q,dl:deadline});handle=c.after(()=>{phase='reveal';document.querySelector('#msg').textContent=winner?('🏆 '+winner.teamName+' 팀이 먼저 맞혔어요!'):('정답: '+q.a[0]);pub({answer:q.a[0],winner:winner&&winner.team,winnerName:winner&&winner.name});paint();c.after(next,1800)},15000);
+   phase='ask';deadline=NOW()+15000;const q=questions[r];document.querySelector('#rd').textContent='문제 '+(r+1)+' / 7 · 15초';document.querySelector('#q').textContent=q.q;document.querySelector('#msg').textContent='가장 먼저 정답을 제출한 팀이 1점';pub({dl:deadline});handle=c.after(()=>{phase='reveal';document.querySelector('#msg').textContent=winner?('🏆 '+winner.teamName+' 팀이 먼저 맞혔어요!'):('정답: '+q.a[0]);pub({answer:q.a[0],winner:winner&&winner.team,winnerName:winner&&winner.name});paint();c.after(next,1800)},15000);
   };
   paint();pub({r:-1,ph:'ready'});
   c.onResults(rs=>{
@@ -37,7 +37,7 @@ registerGame({
   const draw=()=>{const b=document.querySelector('#box');if(!b||!g)return;
    if(g.end){finish();b.innerHTML='<p class="big">🎉</p><p style="text-align:center">끝! 진행자 화면에서 결과를 확인하세요.</p>';return}
    if(g.ph!=='ask'){b.innerHTML='<p class="mu" style="text-align:center">곧 다음 문제가 나옵니다.</p>';return}
-   const head='<p class="mu" style="text-align:center">문제 '+(g.r+1)+' / 7</p><p style="font-size:27px;font-weight:800;text-align:center">'+esc(g.q||'진행자 화면을 보세요')+'</p>';
+   const head='<p class="mu" style="text-align:center">문제 '+(g.r+1)+' / 7</p><p style="font-size:27px;font-weight:800;text-align:center">'+'진행자 화면의 문제를 보고 답을 입력하세요'+'</p>';
    if(used[g.r]){b.innerHTML=head+'<p class="mu" style="text-align:center">답을 제출했어요. 정답 발표를 기다려 주세요.</p>';return}
    b.innerHTML=head+'<div style="display:flex;gap:8px"><input id="ans" type="text" maxlength="24" autocomplete="off" placeholder="답을 입력하세요" style="flex:1;min-width:0;text-align:center"><button class="p" id="send">정답 제출</button></div><p class="mu" id="timer" style="text-align:center"></p>';
    const send=()=>{const el=document.querySelector('#ans'),v=el&&el.value.trim();if(!v||used[g.r])return;used[g.r]=1;k++;c.live(0,{r:g.r,answer:v,answerAt:NOW(),k});draw()};
