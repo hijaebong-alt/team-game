@@ -18,14 +18,14 @@ registerGame({
   const paint=()=>{document.querySelector('#teams').innerHTML=score.map((s,t)=>'<div style="min-width:130px;padding:12px;border:2px solid '+['#e24b4a','#378add','#c98f00','#2f9e55'][t]+';border-radius:14px"><b>'+['빨강','파랑','노랑','초록'][t]+' 팀</b><div style="font-size:34px;font-weight:800">'+s+'점</div></div>').join('')};
   const next=()=>{r++;winner=null;answered.clear();
    if(r>=7){phase='end';document.querySelector('#q').textContent='🎉 7문제 완료';document.querySelector('#msg').textContent='결과 공개를 눌러 점수를 확정하세요';pub({end:true});return}
-   phase='ask';deadline=NOW()+15000;const q=questions[r];document.querySelector('#rd').textContent='문제 '+(r+1)+' / 7 · 15초';document.querySelector('#q').textContent=q.q;document.querySelector('#msg').textContent='가장 먼저 정답을 제출한 팀이 1점';pub({dl:deadline});handle=c.after(()=>{phase='reveal';document.querySelector('#msg').textContent=winner?('🏆 '+winner.teamName+' 팀이 먼저 맞혔어요!'):('정답: '+q.a[0]);pub({answer:q.a[0],winner:winner&&winner.team,winnerName:winner&&winner.name});paint();c.after(next,1800)},15000);
+   phase='ask';deadline=NOW()+15000;const q=questions[r];document.querySelector('#rd').textContent='문제 '+(r+1)+' / 7 · 15초';document.querySelector('#q').textContent=q.q;document.querySelector('#msg').textContent='가장 먼저 정답을 제출한 팀이 1점';pub({dl:deadline});handle=c.after(()=>{phase='reveal';document.querySelector('#msg').textContent=winner?('🏆 '+winner.teamName+' 팀이 먼저 맞혔어요!'):('정답: '+q.a[0]);pub({answer:q.a[0],winner:winner&&winner.team,winnerName:winner&&winner.name});paint();c.after(next,4800)},15000);
   };
   paint();pub({r:-1,ph:'ready'});
   c.onResults(rs=>{
    if(phase!=='ask'||winner)return;
    const list=rs.filter(x=>x.r===r&&typeof x.k==='number'&&x.answer&&mem.some(p=>p.id===x.uid)&&!answered.has(x.uid)).sort((a,b)=>(a.answerAt||a.at||0)-(b.answerAt||b.at||0));
    for(const a of list){answered.add(a.uid);seen[a.uid]=a.k;const q=questions[r],ok=q.a.some(v=>norm(v)===norm(a.answer));
-    if(ok){const p=mem.find(p=>p.id===a.uid);winner={team:p.team,name:p.name,teamName:['빨강','파랑','노랑','초록'][p.team]};score[p.team]++;phase='reveal';clearTimeout(handle);document.querySelector('#msg').textContent='⚡ '+winner.teamName+' 팀 '+winner.name+' 님 정답!';pub({answer:q.a[0],winner:winner.team,winnerName:winner.name});paint();c.after(next,1800);break}
+    if(ok){const p=mem.find(p=>p.id===a.uid);winner={team:p.team,name:p.name,teamName:['빨강','파랑','노랑','초록'][p.team]};score[p.team]++;phase='reveal';clearTimeout(handle);document.querySelector('#msg').textContent='정답: '+q.a[0]+' · ⚡ '+winner.teamName+' 팀 '+winner.name+' 님 정답!';pub({answer:q.a[0],winner:winner.team,winnerName:winner.name});paint();c.after(next,4800);break}
    }
   });
   c.after(next,1800);
