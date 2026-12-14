@@ -21,7 +21,7 @@ registerGame({
    document.querySelector('#q').textContent=(q.a?'O':'X')+' · '+q.q;
    document.querySelector('#msg').textContent='정답 '+right+'명 · 팀 점수를 공개했습니다';
    document.querySelector('#rd').textContent='문제 '+(round+1)+' / 7';teamView();publish({answer:q.a,correct:right});
-   c.after(next,1700);
+   c.after(next,4700);
   };
   const next=()=>{round++;if(round>=7){phase='end';document.querySelector('#q').textContent='🎉 7문제 완료';document.querySelector('#msg').textContent='결과 공개를 눌러 점수를 확정하세요';publish({end:true});return}
    answersClear();open=true;phase='ask';const q=questions[round];
